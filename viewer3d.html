@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Кухня «Паша + Лена, Макалевичі» — Рендеры, Видео-тур и Паспорт проекта</title>
+<style>
+  :root {
+    --bg: #0f141c;
+    --panel: rgba(20, 27, 37, 0.94);
+    --panel-solid: #151c27;
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #eef3f9;
+    --muted: #98a8bc;
+    --accent: #3b82f6;
+    --accent-warm: #d4a36a;
+    --sapphire: #1d334a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 12px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    z-index: 20;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn, .link-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+  .tab-btn:hover, .link-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-color: #60a5fa;
+    color: #fff;
+  }
+  .link-btn {
+    border-color: rgba(212, 163, 106, 0.45);
+    background: rgba(212, 163, 106, 0.12);
+    color: #f4d5ad;
+  }
+  .link-btn:hover {
+    background: rgba(212, 163, 106, 0.22);
+    border-color: rgba(212, 163, 106, 0.75);
+  }
+
+  /* Main View Containers */
+  .view {
+    display: none;
+    flex: 1;
+    min-height: 0;
+  }
+  .view.active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* --- PHOTOS VIEW --- */
+  .photo-subheader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 20px;
+    background: rgba(15, 20, 28, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px;
+  }
+  #photoCaption {
+    font-weight: 600;
+    color: #e6eef8;
+  }
+  .hint {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .photo-stage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 66px;
+    background: radial-gradient(circle at 50% 45%, #192231 0%, #0d121a 78%);
+    overflow: hidden;
+  }
+  .photo-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+  }
+  .photo-stage.zoomed {
+    overflow: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 20px;
+  }
+  .photo-stage.zoomed img {
+    max-width: none;
+    max-height: none;
+    width: 1600px;
+    height: auto;
+    cursor: zoom-out;
+  }
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 58px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(15, 20, 28, 0.72);
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    z-index: 5;
+  }
+  .nav-arrow:hover {
+    background: rgba(37, 99, 235, 0.85);
+    border-color: #93c5fd;
+  }
+  .nav-prev { left: 14px; }
+  .nav-next { right: 14px; }
+
+  .photo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 16px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    max-height: 128px;
+    overflow-y: auto;
+  }
+  .photo-bar button {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: #dbe5f1;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .photo-bar button:hover {
+    background: rgba(255, 255, 255, 0.13);
+  }
+  .photo-bar button.active {
+    background: var(--accent);
+    border-color: #93c5fd;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* --- VIDEO VIEW --- */
+  .video-wrap {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 24px 28px;
+    gap: 16px;
+    background: radial-gradient(circle at 50% 30%, #1a2434 0%, #0d121a 80%);
+  }
+  .video-card {
+    width: 100%;
+    max-width: 1120px;
+    background: var(--panel-solid);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  }
+  .video-card video {
+    width: 100%;
+    max-height: 66vh;
+    border-radius: 10px;
+    background: #000;
+    display: block;
+  }
+  .video-controls-bar {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .speed-group, .chapter-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ctrl-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-right: 4px;
+    font-weight: 600;
+  }
+  .chip-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .chip-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .chip-btn.active {
+    background: var(--accent);
+    border-color: #93c5fd;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* --- PASSPORT VIEW --- */
+  .passport-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px 20px 48px;
+    background: #0f151f;
+  }
+  .passport-doc {
+    max-width: 1080px;
+    margin: 0 auto;
+    background: var(--panel-solid);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 34px;
+    line-height: 1.58;
+    font-size: 14px;
+    color: #e4ecf6;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+  .passport-top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .passport-doc h1 { font-size: 22px; margin: 0 0 12px; color: #fff; }
+  .passport-doc h2 { font-size: 17px; margin: 24px 0 10px; color: #93c5fd; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; }
+  .passport-doc h3 { font-size: 15px; margin: 18px 0 8px; color: #f4d5ad; }
+  .passport-doc hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 20px 0; }
+  .passport-doc blockquote {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--accent-warm);
+    background: rgba(212, 163, 106, 0.08);
+    border-radius: 0 8px 8px 0;
+    color: #f2e4d0;
+  }
+  .passport-doc code {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, "Cascadia Code", monospace;
+    font-size: 12.5px;
+    color: #bfdbfe;
+  }
+  .passport-doc ul, .passport-doc ol {
+    padding-left: 22px;
+    margin: 8px 0 14px;
+  }
+  .passport-doc li { margin: 5px 0; }
+  .passport-doc li.chk { list-style: none; margin-left: -18px; }
+  .passport-doc li.chk.done { color: #bbf7d0; }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .passport-doc table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .passport-doc th {
+    background: rgba(29, 51, 74, 0.85);
+    color: #fff;
+    text-align: left;
+    padding: 9px 11px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .passport-doc td {
+    padding: 8px 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: top;
+  }
+  .passport-doc tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-title">Кухня «Паша + Лена, Макалевичі» — Актуальный проект</div>
+    <div class="brand-sub">HPL 12 мм • Franke Box BXX 210/110-68 + усиление • Slim 125 • Bosch DWB97JP50 • LG GC-B247SMDC • RAL 5003</div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" id="tab-photos" onclick="setTab('photos')">🖼 Фото-рендеры (16)</button>
+    <button class="tab-btn" id="tab-video" onclick="setTab('video')">🎬 Видео-тур (40 сек)</button>
+    <button class="tab-btn" id="tab-passport" onclick="setTab('passport')">📋 Паспорт проекта</button>
+    <a class="link-btn" href="PASSPORT_KITCHEN_PROJECT.md" target="_blank" title="Открыть исходный Markdown-файл паспорта">📄 PASSPORT.md ↗</a>
+  </nav>
+</header>
+
+<!-- TAB 1: PHOTOS -->
+<section class="view active" id="view-photos">
+  <div class="photo-subheader">
+    <div id="photoCaption">1 / 16</div>
+    <div class="hint">← / → переключение • Клик по фото — увеличить 1:1</div>
+  </div>
+  <div class="photo-stage" id="photoStage">
+    <button class="nav-arrow nav-prev" onclick="stepPhoto(-1)" title="Предыдущий ракурс (←)">&#8249;</button>
+    <img id="photoImg" src="renders/viz_blender_01_main_kitchen.jpg" alt="Рендер кухни Blender 5.3 Cycles" onclick="toggleZoom()" />
+    <button class="nav-arrow nav-next" onclick="stepPhoto(1)" title="Следующий ракурс (→)">&#8250;</button>
+  </div>
+  <div class="photo-bar" id="photoBar">
+      <button class="active" data-idx="0" onclick="showPhoto(0)">1. Основная зона (HPL 12мм, Box BXX 210/110-68, pocket doors Miele, 3 фасада 650)</button>
+      <button class="" data-idx="1" onclick="showPhoto(1)">2. Мойка Franke Box BXX 210/110-68 (685×410) + стальное усиление HPL + Slim 125</button>
+      <button class="" data-idx="2" onclick="showPhoto(2)">3. Без фасадов: Север и Восток (наполнение, усиление мойки, 8 цок. ящиков)</button>
+      <button class="" data-idx="3" onclick="showPhoto(3)">4. Без фасадов: Юг, Bosch DWB97JP50, LG GC-B247SMDC (40/60) и Дубовый пенал</button>
+      <button class="" data-idx="4" onclick="showPhoto(4)">5. Южная стена (Bosch DWB97JP50, LG GC-B247SMDC 40/60, саундбар, печь и пенал)</button>
+      <button class="" data-idx="5" onclick="showPhoto(5)">6. Зона готовки: Bosch DWB97JP50, индукция/духовка Siemens, LG GC-B247SMDC</button>
+      <button class="" data-idx="6" onclick="showPhoto(6)">7. Северная линия: Franke Box BXX 210/110-68, pocket doors Miele, модуль 350 и СЗ-зона</button>
+      <button class="" data-idx="7" onclick="showPhoto(7)">8. Восточное окно (прямой вид, усиление HPL 12мм, вентрешётка и конвектор)</button>
+      <button class="" data-idx="8" onclick="showPhoto(8)">9. Без фасадов: Дубовый пенал у печи (push-to-open, 3 розетки, цоколь 1014 мм)</button>
+      <button class="" data-idx="9" onclick="showPhoto(9)">10. Тумба 400 мм слева от духовки (2-уровневое спаренное карго Blum)</button>
+      <button class="" data-idx="10" onclick="showPhoto(10)">11. Западная стена и дубовый пенал (Тостер + REDMOND + Аэрогриль + СВЧ)</button>
+      <button class="" data-idx="11" onclick="showPhoto(11)">12. Кирпичная печь и дубовый пенал крупно</button>
+      <button class="" data-idx="12" onclick="showPhoto(12)">13. Вход, веранда, модуль 350 мм (3 ящика + HPL R35) и СЗ-зона</button>
+      <button class="" data-idx="13" onclick="showPhoto(13)">14. 3D Аксонометрия (Север и Восток — HPL 12 мм + Box BXX 210/110-68)</button>
+      <button class="" data-idx="14" onclick="showPhoto(14)">15. 3D Аксонометрия (Юг и Запад — Bosch DWB97JP50 + LG GC-B247SMDC)</button>
+      <button class="" data-idx="15" onclick="showPhoto(15)">16. 3D План сверху (центральный слив BXX 210/110-68, планировка)</button>
+  </div>
+</section>
+
+<!-- TAB 2: WALKTHROUGH VIDEO -->
+<section class="view" id="view-video">
+  <div class="video-wrap">
+    <div class="video-card">
+      <video id="walkVideo" controls playsinline preload="metadata" poster="renders/viz_blender_01_main_kitchen.jpg">
+        <source src="renders/kitchen_smart_storage_walkthrough.mp4" type="video/mp4" />
+        Ваш браузер не поддерживает воспроизведение MP4. Откройте файл напрямую: renders/kitchen_smart_storage_walkthrough.mp4
+      </video>
+      <div class="video-controls-bar">
+        <div class="chapter-group">
+          <span class="ctrl-label">Разделы:</span>
+          <button class="chip-btn" onclick="seekVideo(0)">0:00 СЗ и Модуль 350</button>
+          <button class="chip-btn" onclick="seekVideo(7)">0:07 Miele + Мойка BXX</button>
+          <button class="chip-btn" onclick="seekVideo(14)">0:14 ПММ + Ящики 650</button>
+          <button class="chip-btn" onclick="seekVideo(21)">0:21 Плита + Bosch + LG</button>
+          <button class="chip-btn" onclick="seekVideo(31)">0:31 Дубовый пенал</button>
+        </div>
+        <div class="speed-group">
+          <span class="ctrl-label">Скорость:</span>
+          <button class="chip-btn" data-rate="0.5" onclick="setSpeed(0.5)">0.5×</button>
+          <button class="chip-btn" data-rate="0.75" onclick="setSpeed(0.75)">0.75×</button>
+          <button class="chip-btn active" data-rate="1" onclick="setSpeed(1)">1×</button>
+          <button class="chip-btn" data-rate="1.25" onclick="setSpeed(1.25)">1.25×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAB 3: PASSPORT -->
+<section class="view" id="view-passport">
+  <div class="passport-scroll">
+    <article class="passport-doc">
+      <div class="passport-top-actions">
+        <span style="color:var(--muted);font-size:13px;">Синхронизировано с <code>PASSPORT_KITCHEN_PROJECT.md</code></span>
+        <a class="link-btn" href="PASSPORT_KITCHEN_PROJECT.md" target="_blank">Открыть файл PASSPORT_KITCHEN_PROJECT.md ↗</a>
+      </div>
+<h1>ПАСПОРТ ПРОЕКТА КУХНИ — «Паша + Лена, Макалевичі» (Редакция v2.2)</h1>
+<blockquote><strong>Назначение документа:</strong> технический паспорт и сводная спецификация для заказчиков, технолога-мебельщика (PRO100 / раскрой), электрика, сантехника и монтажников.<br><strong>Статус:</strong> <strong>УТВЕРЖДЕНО (<code>v2.2</code>)</strong> — все решения применены в 3D-модели Blender, пакете PRO100 и рендерах.</blockquote>
+<hr />
+<h2>1. Архитектура и габариты помещения</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Параметр</th>
+<th>Значение</th>
+<th>Примечание</th>
+</tr></thead><tbody>
+<tr>
+<td>Длина (Запад <code>X=0</code> → Восток <code>X=5670</code>)</td>
+<td><strong>5670 мм</strong></td>
+<td>От западной стены до восточной стены</td>
+</tr>
+<tr>
+<td>Ширина (Юг <code>Y=0</code> → Север <code>Y=3200</code>)</td>
+<td><strong>3200 мм</strong></td>
+<td>Чистовая геометрия (в Blender <code>Y=0</code> — юг, <code>Y=3200</code> — север; в PRO100 <code>Z=0</code> — север)</td>
+</tr>
+<tr>
+<td>Высота потолка (<code>Z</code>)</td>
+<td><strong>2360 мм</strong></td>
+<td>Чистовой уровень от керамогранита до потолка</td>
+</tr>
+<tr>
+<td>Общая площадь</td>
+<td><strong>18.14 м²</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Высота нижней базы (с цоколем)</td>
+<td><strong>830 мм</strong></td>
+<td>Цоколь <code>100 мм</code> (<code>Z = 10..110</code>), корпус <code>720 мм</code> (<code>Z = 110..830</code>)</td>
+</tr>
+<tr>
+<td>Толщина столешницы (HPL Compact)</td>
+<td><strong>12 мм</strong></td>
+<td>Рабочая отметка столешницы <code>Z = 830..842 мм</code></td>
+</tr>
+<tr>
+<td>Высота фартука</td>
+<td><strong>618 мм</strong></td>
+<td>От столешницы <code>Z = 842 мм</code> до низа верхних шкафов <code>Z = 1460 мм</code></td>
+</tr>
+<tr>
+<td>Верхние шкафы (Север / СЗ)</td>
+<td><strong>900 мм</strong> <em>(фасады <code>855 мм</code> + верхняя фальш-планка <code>45 мм</code>)</em></td>
+<td>Отметка <code>Z = 1460..2360 мм</code> (в потолок; верхняя фальш-планка <code>45 мм</code> даёт зазор <code>25 мм</code> под <code>20-мм</code> трековой шиной 220В)</td>
+</tr>
+</tbody></table></div>
+<h3>Архитектурные проёмы и существующие элементы (без изменений)</h3>
+<ul>
+<li><strong>Северное окно (3 секции):</strong> <code>X = 2810..4830 мм</code>, <code>Z = 840..2040 мм</code>. Открывается только центральная створка (1 ручка по центру). Откосы — золотой дуб, рама — тёмный орех.</li>
+<li><strong>Стеклянная дверь на веранду (Север):</strong> <code>X = 810..1895 мм</code>, <code>Z = 0..2050 мм</code>, откосы и наличники — золотой дуб.</li>
+<li><strong>Восточное окно (3 секции):</strong> <code>Y = 430..2640 мм</code> (вдоль восточной стены <code>X = 5670</code>), <code>Z = 840..2040 мм</code>. Открывается только центральная створка. Под окном <strong>тумб нет</strong> — нависающая столешница HPL и конвектор <code>Electrolux</code>.</li>
+<li><strong>Южный дверной проём в коридор:</strong> <code>X = 2270..3360 мм</code>, <code>Z = 0..2080 мм</code>, портал — золотой дуб.</li>
+<li><strong>Кирпичная печь (Юг):</strong> <code>X = 530..2060 мм</code>, глубина выноса от южной стены <code>310 мм</code>, высота до потолка <code>2360 мм</code>. Терракотовый кирпич, чёрное чугунное литьё. Мебель к печи вплотную не наезжает.</li>
+<li><strong>Западная межкомнатная дверь:</strong> <code>Y = 1460..2360 мм</code> (<code>X = 0</code>), белая с горизонтальной фрезеровкой.</li>
+</ul>
+<hr />
+<h2>2. Материалы, декоры и фурнитура</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Элемент</th>
+<th>Материал / Декор / Артикул</th>
+<th>Толщина</th>
+<th>Примечания по изготовлению</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Столешница (все зоны)</strong></td>
+<td><strong>Компакт-плита HPL «Светлое дерево»</strong> с чёрным фенольным ядром</td>
+<td><strong>12 мм</strong></td>
+<td>100% влагостойкая монолитная плита; фаска <code>1.2 мм</code> по периметру; вырез под подстольную мойку <code>685×410 мм</code> (R12, ЧПУ + полировка чёрного торца); 4 отверстия в задней зоне (<code>Ø35 мм</code> под смеситель, 2×<code>Ø28–35 мм</code> под дозаторы, <code>Ø35 мм</code> под пневмокнопку) с нижней стальной усилительной пластиной под смесителем; нависание под восточным окном <code>600 мм</code> со стальной рамой и 2 кронштейнами</td>
+</tr>
+<tr>
+<td><strong>Нижние фасады и цоколь (Север, СЗ, ЮВ)</strong></td>
+<td><strong>Крашеный МДФ RAL 5003 (Сапфирово-синий / Sapphire Blue)</strong> матовый сатин (<code>#1D334A</code>)</td>
+<td><strong>18–19 мм</strong></td>
+<td>Простая классическая фрезеровка-филёнка (стиль кантри), рамка <code>48–55 мм</code></td>
+</tr>
+<tr>
+<td><strong>Верхние фасады (Север, СЗ)</strong></td>
+<td><strong>AGT 3043 Дуб Аляска / Білий ПВХ</strong></td>
+<td><strong>18 мм</strong></td>
+<td>Белый с мягкой текстурой дерева, простая фрезеровка-филёнка</td>
+</tr>
+<tr>
+<td><strong>Высокий пенал (Запад) + Шкаф над холодильником</strong></td>
+<td><strong>SWISS KRONO 2023 OV Дуб Грація Натуральний</strong></td>
+<td><strong>18 мм</strong></td>
+<td>И корпуса, и все фасады (верхние дверцы, карго, 3 ящика, шкаф над холодильником) в едином декоре дуба с филёнкой</td>
+</tr>
+<tr>
+<td><strong>Ручки (все фасады)</strong></td>
+<td><strong>FERRO-FIORI</strong> (<code>115339 / 115336 / 115342</code>), чёрный матовый</td>
+<td>—</td>
+<td>Стиль кантри с центральным кольцом; на ящиках — горизонтально по центру, на дверцах — вертикально</td>
+</tr>
+<tr>
+<td><strong>Выдвижные системы</strong></td>
+<td><strong>Blum Tandembox Antaro / Legrabox / Merivobox</strong> (графит / тёмно-серый, <code>500 мм</code>, плавное закрывание Blumotion)</td>
+<td>—</td>
+<td>Полный выкат, нагрузка <code>30–40 кг</code> на ящик (<code>60 кг</code> суммарно для спаренного карго-ящика 400 мм)</td>
+</tr>
+<tr>
+<td><strong>Петли</strong></td>
+<td><strong>Blum Clip top Blumotion</strong> <code>110°</code> (и <code>155°</code> при необходимости полного открытия)</td>
+<td>—</td>
+<td>Встроенный доводчик</td>
+</tr>
+<tr>
+<td><strong>Защита дна тумбы мойки</strong></td>
+<td><strong>Алюминиевый гигиенический поддон</strong> (рифлёная фольга/алюминий <code>800×550 мм</code>)</td>
+<td><code>1–1.5 мм</code></td>
+<td>Обязательная защита ЛДСП дна под мойкой и диспоузером</td>
+</tr>
+<tr>
+<td><strong>Фартук и стена у плиты</strong></td>
+<td>Крупноформатный керамогранит под белый мрамор <strong>Calacatta</strong></td>
+<td>—</td>
+<td>Существующая отделка</td>
+</tr>
+<tr>
+<td><strong>Пол</strong></td>
+<td>Керамогранит под тёплую дубовую доску</td>
+<td>—</td>
+<td>Существующая отделка</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2>3. Техника и сантехника (точные модели и габариты)</h2>
+<h3>3.1. Крупная техника и сантехника</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>№</th>
+<th>Позиция</th>
+<th>Модель / Артикул</th>
+<th>Габариты (Ш × Г × В), мм</th>
+<th>Расположение и требования</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td><strong>Мойка (подстольный монтаж + усиление)</strong></td>
+<td><strong>FRANKE Box BXX 210/110-68</strong> Нерж. сталь AISI 304 <code>1.0 мм</code> шлифованная/сатин (<code>127.0453.658</code>)</td>
+<td><code>725 × 450 × 200</code> (1 большая чаша <code>685 × 410 × 200</code>, вырез <code>685 × 410</code>)</td>
+<td>Северная линия, тумба <strong><code>800 мм</code></strong> (<code>X = 3013..3813</code>). 1 просторная чаша без крыла (плашмя влезают противни <code>Siemens</code> и пластины <code>Optigrill XL</code>), R12, скрытый перелив и слив <code>3½&quot;</code> <strong>по центру по ширине (ближе к задней стенке, <code>X = 3413</code>)</strong>. <strong>Обязательное усиление:</strong> 2 стальные опорные балки <code>30×26 мм</code> под дном чаши на 4 кронштейнах к боковинам тумбы + 4 демпфера + боковые уголки под борт + стальная пластина под смеситель. Совместимые аксессуары: ролл-мат <code>112.0655.343</code> (<code>468×440</code>), коландер <code>112.0394.981</code>, система <code>All-In 112.0655.481</code></td>
+</tr>
+<tr>
+<td>1а</td>
+<td><strong>Смеситель кухонный</strong></td>
+<td><strong>GROHE Viamo</strong> Хром (<code>30433000</code>)</td>
+<td>Вылет <code>235 мм</code>, высота <code>~455 мм</code>, поворот <code>360°</code></td>
+<td>По центру мойки (<code>X = 3413</code>) с нижней стальной усилительной пластиной под 12 мм HPL. Профессиональный гибкий излив <code>GROHFlexx</code> (чёрный Santoprene), магнитный держатель <code>MagneticDocking</code>, 2 режима струи, картридж <code>SilkMove 28 мм</code></td>
+</tr>
+<tr>
+<td>1б</td>
+<td><strong>2 врезных дозатора (с трубкой в канистру)</strong></td>
+<td><strong>Моющее средство (слева) + Жидкое мыло (справа)</strong> — хром/нержавейка</td>
+<td><code>Ø28–35 мм</code>, трубка <code>1.2 м</code> + обратный клапан</td>
+<td>Врезаны в HPL слева (<code>X = 3255</code>) и справа (<code>X = 3570</code>) от смесителя. Силиконовые трубки с обратным клапаном выведены в <strong>2 канистры (<code>2–5 л</code>)</strong> справа на алюминиевом поддоне в тумбе мойки</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Измельчитель (диспоузер)</strong></td>
+<td><strong>Franke Elite Slimline SLIM 125</strong> (<code>134.0715.094</code>)</td>
+<td><code>Ø160 × 386</code> (<code>1.25 л.с.</code>, 2800 об/мин, <code>~6–7 кг</code>)</td>
+<td>По центру-сзади чаши мойки (<code>X = 3413, Y = 2740</code>, <code>Z = 244..630 мм</code>, скрытый перелив заводится в слив после диспоузера). Пневмокнопка врезана в HPL справа (<code>X = 3735</code>). Нужна отдельная розетка с заземлением в тумбе мойки</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Сушильная машина</strong></td>
+<td><strong>Miele TED 645 WP</strong> (со снятой верхней крышкой, <strong>скрыта за фасадом</strong>)</td>
+<td><code>596 × 636 × 820</code> (ниша <code>600 мм</code>)</td>
+<td>Северная линия слева от мойки (<code>X = 2415..3005</code>), скрыта за распашным фасадом <code>RAL 5003</code> (<code>600×720 мм</code>) с вентиляционной решёткой в цоколе. <strong>Важно по глубине:</strong> для закрытия отдельностоящей сушилки <code>636 мм</code> фасадом предусмотреть глубину северной столешницы HPL <code>660–680 мм</code> (сервисный зазор <code>60–80 мм</code> сзади) и при работе сушилки оставлять фасад приоткрытым для теплоотвода</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Посудомоечная машина</strong></td>
+<td><strong>Siemens SN87TX02CE</strong> (полновстраиваемая)</td>
+<td><code>598 × 550 × 815</code> (ниша <code>600 мм</code>)</td>
+<td>Северная линия справа от мойки (<code>X = 3813..4413</code>). Подключение воды/слива в соседнюю тумбу мойки (<code>800 мм</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Индукционная поверхность</strong></td>
+<td><strong>Siemens EX675LXC1E</strong></td>
+<td><code>602 × 520 × 51</code></td>
+<td>ЮВ-зона (<code>X = 4463..5063</code>), врезана в HPL 12 мм (проверить минимальный вентиляционный зазор над духовкой <code>≥ 20 мм</code> с учётом тонкой 12-мм плиты!)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Духовой шкаф</strong></td>
+<td><strong>Siemens HB774G1B1</strong></td>
+<td><code>594 × 548 × 595</code> (ниша <code>600 мм</code>)</td>
+<td>ЮВ-зона под варочной поверхностью (<code>X = 4463..5063</code>, <code>Z = 230..825</code>)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Вытяжка T-образная</strong></td>
+<td><strong>Основная:</strong> <strong>Bosch DWB97JP50</strong> (Serie 6, нерж. сталь, <code>EcoSilence Drive</code>, класс A, <code>427 / 702 м³/ч</code> IEC, <code>45–55 / 66 дБ</code>, <code>3+2</code> ступени, <code>3 LED</code>, таймер <code>10 мин</code>)<br><strong>Запасной №1:</strong> <strong>Fabiano Linea 90 Inox Silence+</strong> (нерж. сталь, <code>900×500</code>, 5 постоянных скоростей, мотор <code>1210 м³/ч</code>, таймер <code>15 мин</code>, датчик <code>Air Analyser</code>)<br><strong>Запасной №2 (чёрная):</strong> <strong>Teka DSH 986 BK</strong> (чёрный, <code>900×480×670..1000</code>, класс A, <code>EcoPower</code>, <code>586 / 735 м³/ч</code> IEC, <code>54–68 / 72 дБ</code>, <code>3+1</code> скорости, 5-слойные нерж. фильтры, таймер)</td>
+<td><code>900 × 500 × 614..954</code> (до <code>1064</code>; канал <code>Ø150 мм</code> гладкая труба)</td>
+<td>ЮВ-зона над плитой (<code>X = 4318..5218</code>, зазор <code>5 мм</code> от пенала холодильника), телескопический короб идёт <strong>строго вертикально в потолок</strong>. Все 3 модели имеют ширину <code>900 мм</code> и канал <code>Ø150 мм</code> (встают без переделки мебели)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Холодильник Side-by-Side</strong></td>
+<td><strong>LG GC-B247SMDC</strong> (тёмная нержавейка, <code>626 л</code>: <code>220 л</code> морозилка + <code>406 л</code> холодильник)</td>
+<td><code>912 × 738 × 1790</code> (ниша <code>960 мм</code>)</td>
+<td>Южная стена (<code>X = 3350..4310</code>), обрамлён дубовым коробом и верхним шкафом. <strong>Асимметричные дверцы (~40/60):</strong> левая морозильная ~<code>366 мм</code> (с внешним LED-дисплеем), правая холодильная ~<code>546 мм</code> (открывается в сторону проёма), скрытые горизонтальные карманные ручки</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Конвектор электрический</strong></td>
+<td><strong>Electrolux Air Gate Digital Inverter ECH/AGI-2000</strong> (белый)</td>
+<td><code>640 × 128 × 413</code></td>
+<td>Восточная стена под окном (<code>X = 5340..5468</code>, <code>Y = 1440..2080</code>, <code>Z = 190..603</code>). Сдвинут для обеспечения свободного хода тумбы <code>400 мм</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Саундбар</strong></td>
+<td>Настенный чёрный матовый саундбар</td>
+<td><code>820 × 72 × 82</code></td>
+<td>Южная стена над дверным проёмом (<code>X = 2405..3225</code>, <code>Z = 2160..2238</code>), питание от верхней розетки <code>Z = 2192</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.2. Малая техника (зонирование)</h3>
+<ul>
+<li><strong>Кофемашина <code>Siemens</code> + электрочайник <code>UP!</code>:</strong> СЗ-столешница (<code>X = 0..815 мм</code>) — «завтрак-хаб».</li>
+<li><strong>Тостер <code>Philips</code> + мультиварка <code>REDMOND</code>:</strong> верхняя открытая ниша дубового пенала (<code>Z = 1280..1640 мм</code>).</li>
+<li><strong>Аэрогриль <code>Tefal</code> + микроволновка <code>Samsung</code>:</strong> нижняя открытая ниша дубового пенала (<code>Z = 850..1260 мм</code>).</li>
+<li><strong>Контактный гриль <code>Tefal Optigrill+ XL</code>:</strong> хранится на полке за верхним фасадом пенала (<code>Z = 1660..2340 мм</code>); во время готовки ставится на столешницу HPL под вытяжку (защита пенала от пара и жира).</li>
+</ul>
+<hr />
+<h2>4. Помодульная ведомость мебели (размеры, наполнение и взаимодействие)</h2>
+<blockquote>В столбце <strong>«Согласуемая редакция v2.2»</strong> зафиксированы последние 8 пожеланий с комментариев для утверждения перед пересборкой 3D/рендеров.</blockquote>
+<h3>4.1. Северная стена — Нижний ряд (<code>Z = 0..830 мм</code>, глубина корпусов <code>560 мм</code>, столешница <code>600 мм</code>)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>№</th>
+<th>Модуль (коорд. X, мм)</th>
+<th>Ширина</th>
+<th>Текущая модель (v2.1)</th>
+<th>Согласуемая редакция (v2.2 — рекомендации)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>N1</strong></td>
+<td><strong>Тумба СЗ (завтрак-хаб)</strong> <code>X: 0..815</code></td>
+<td><strong>815 мм</strong></td>
+<td>2 распашных фасада + 1 полка</td>
+<td><strong>Разделить на 2 секции:</strong> слева <code>400 мм</code> — распашной фасад (левые петли) + 1 полка под высокие запасы; справа <code>415 мм</code> — <strong>3 выдвижных ящика <code>Blum</code></strong> (верхний — чай/кофе/ложки, средний — чашки/снеки, нижний — запасы).</td>
+</tr>
+<tr>
+<td>—</td>
+<td><em>Дверь на веранду</em> <code>X: 815..1895</code></td>
+<td><em>1080 мм</em></td>
+<td>Проём выхода на веранду</td>
+<td>Без изменений</td>
+</tr>
+<tr>
+<td><strong>N2</strong></td>
+<td><strong>Крайний модуль у двери веранды (Вариант A)</strong> <code>X: 1963..2313</code></td>
+<td><strong>350 мм</strong> (отступ <code>68 мм</code> от наличника)</td>
+<td>—</td>
+<td><strong>Утверждено:</strong> прямая тумба <strong><code>350 мм</code></strong> с <strong>3 выдвижными ящиками <code>Blum</code></strong> (<code>144 + 284 + 284 мм</code>, фасады <code>RAL 5003</code>) + <strong>цокольный ящик под овощи</strong> + свес столешницы HPL <code>20 мм</code> влево и <code>22 мм</code> вперёд со скруглением <code>R35</code>. Освобождает <code>100 мм</code> под карманы задвижных фасадов Miele.</td>
+</tr>
+<tr>
+<td><strong>N3</strong></td>
+<td>**Ниша <code>Miele TED 645 WP</code> (задвижные <em>pocket doors</em>)** <code>X: 2313..3013</code></td>
+<td><strong>700 мм</strong> (<code>596 мм</code> машина + 2 кармана по <code>52 мм</code>)</td>
+<td>—</td>
+<td>**Утверждено (Вариант 2 — <em>pocket doors</em>):<strong> 2 симметричных фасада <code>RAL 5003</code> (</strong><code>347 + 347 мм</code><strong>) на направляющих типа </strong>Hettich KA 5740 / Accuride 1321<strong> — открываются на <code>90°</code> и </strong>полностью заезжают внутрь** в боковые карманы по бокам от сушилки под столешницу! Вентиляционная решётка в цоколе.</td>
+</tr>
+<tr>
+<td><strong>N4</strong></td>
+<td><strong>Тумба под мойку <code>Franke BXX 210/110-68</code></strong> <code>X: 3013..3813</code></td>
+<td><strong>800 мм</strong></td>
+<td>2 распашных фасада + 2 выдвижных ящика Blum (П-лоток + нижний)</td>
+<td><strong>Усиление + симметричный объём:</strong> 2 распашных фасада + <strong>силовое стальное усиление подстольной мойки</strong> (2 поперечные стальные балки <code>30×26 мм</code> на 4 кронштейнах к боковинам + демпферы + верхние уголки + пластина под смеситель) + <strong>алюминиевый поддон на дно</strong> + <strong>1 симметричная съёмная П-образная полуполка (<code>Z ≈ 490 мм</code>)</strong> с вырезом по центру-сзади под <code>Slim 125</code>. Слева от диспоузера — мусорное ведро, справа — 2 канистры дозаторов и место под фильтр.</td>
+</tr>
+<tr>
+<td><strong>N5</strong></td>
+<td><strong>Посудомойка <code>Siemens</code></strong> <code>X: 3813..4413</code></td>
+<td><strong>600 мм</strong></td>
+<td>Полновстраиваемая, цельный фасад</td>
+<td>Без изменений</td>
+</tr>
+<tr>
+<td><strong>N6</strong></td>
+<td><strong>Тумба ящиков справа от ПММ</strong> <code>X: 4413..5063</code></td>
+<td><strong>650 мм</strong></td>
+<td>2 внешних фасада + 1 скрытый внутренний</td>
+<td><strong>3 отдельных внешних фасада (<code>140 + 286 + 286 мм</code>)</strong> на каждый выдвижной ящик <code>Blum</code>: верхний — столовые приборы (открытие в 1 движение!), средний — тарелки/миски, нижний — кастрюли/сковороды.</td>
+</tr>
+<tr>
+<td><strong>N7</strong></td>
+<td><strong>Угловая тумба СВ (у конвектора)</strong> <code>X: 5063..5463</code></td>
+<td><strong>400 мм</strong></td>
+<td>Распашной фасад + 2 выдвижные корзины</td>
+<td><strong>Распашной фасад на правых петлях (ручка слева — в одну вертикаль с верхним шкафом <code>U3</code>, открывание вправо с ограничителем <code>~80°</code> до конвектора) + 2 съёмные полки внутри.</strong></td>
+</tr>
+</tbody></table></div>
+<h3>4.2. Северная стена — Верхний ряд (<code>Z = 1460..2360 мм</code>, общая высота <code>900 мм</code>: фасады <code>855 мм</code> + верхняя фальш-планка <code>45 мм</code> под трек 220В, глубина <code>320 мм</code>)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>№</th>
+<th>Модуль (коорд. X, мм)</th>
+<th>Ширина</th>
+<th>Текущая модель (v2.1)</th>
+<th>Согласуемая редакция (v2.2 — рекомендации)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>U1</strong></td>
+<td><strong>Верх СЗ</strong> <code>X: 0..815</code></td>
+<td><strong>815 мм</strong></td>
+<td>2 распашных фасада <code>AGT 3043</code> + 2 полки</td>
+<td>Без изменений (чашки, чай, кофе, посуда к завтраку)</td>
+</tr>
+<tr>
+<td><strong>U2</strong></td>
+<td><strong>Верх над мойкой/сушилкой</strong> <code>X: 1915..2810</code></td>
+<td><strong>895 мм</strong> (визуально 800 мм)</td>
+<td>2 распашных фасада <code>AGT 3043</code> + 2-ярусная сушка + полка</td>
+<td><strong>Сушку убрать!</strong> Установить <strong>2 обычные регулируемые полки из ЛДСП</strong> (3 просторных уровня под стаканы, кружки, запасы — при наличии ПММ сушка не нужна).</td>
+</tr>
+<tr>
+<td><strong>U3</strong></td>
+<td><strong>Верх СВ</strong> <code>X: 4830..5230</code> (угол у окна)</td>
+<td><strong>400 мм</strong></td>
+<td>1 распашной фасад <code>AGT 3043</code> + 2 полки</td>
+<td>Без изменений</td>
+</tr>
+</tbody></table></div>
+<h3>4.3. Южная и Юго-Восточная стена (<code>Y = 310..860 мм</code>)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>№</th>
+<th>Модуль (коорд. X, мм)</th>
+<th>Ширина</th>
+<th>Текущая модель (v2.1)</th>
+<th>Согласуемая редакция (v2.2 — рекомендации)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>S1</strong></td>
+<td><strong>Тумба ЮВ слева от духовки</strong> <code>X: 5063..5463</code></td>
+<td><strong>400 мм</strong></td>
+<td>1 цельный фасад + 2 независимых ящика (верхний на поводке)</td>
+<td><strong>Как на референс-фото заказчика (Blum Tandembox Antaro 2-level linked pull-out):</strong> оба ящика жёстко связаны с 1 цельным фасадом и выезжают <strong>одним движением</strong>! Нижний ящик — низкий борт + открытый релинг (для высоких кастрюль/бутылок), верхний ящик — сплошной средний борт <code>84 мм</code> (специи, плёнки, лопатки). Ход свободный (<code>562 мм</code> до конвектора).</td>
+</tr>
+<tr>
+<td><strong>S2</strong></td>
+<td><strong>Тумба под духовку и плиту <code>Siemens</code></strong> <code>X: 4463..5063</code></td>
+<td><strong>600 мм</strong></td>
+<td>Духовка + нижняя планка <code>120 мм</code> (или мини-ящик под противни)</td>
+<td>Без изменений <em>(опционально: сделать нижнюю планку <code>120 мм</code> выдвижным цокольным ящиком под противни)</em></td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td><strong>Карго ЮВ у холодильника</strong> <code>X: 4313..4463</code></td>
+<td><strong>150 мм</strong></td>
+<td>Выдвижное 2-ярусное карго (масла, соусы, специи)</td>
+<td>Без изменений</td>
+</tr>
+<tr>
+<td><strong>S4</strong></td>
+<td><strong>Шкаф над холодильником <code>LG</code></strong> <code>X: 3350..4310</code>, <code>Z: 1860..2324</code></td>
+<td><strong>960 мм</strong> (<code>В=464, Г=600</code>)</td>
+<td>—</td>
+<td><strong>Утверждено (фича из видео на половину тумбы):</strong> <strong>правая половина (<code>452 мм</code>)</strong> — <strong>5 съёмных вертикальных разделителей-щитов на штифтах</strong> (с шагом отверстий для перестановки ширины ячеек под подносы, доски, формы и противни); <strong>левая половина (<code>452 мм</code>)</strong> — <strong>1 горизонтальная съёмная полка</strong> (<code>240 мм</code> снизу + <code>206 мм</code> сверху).</td>
+</tr>
+</tbody></table></div>
+<h3>4.4. Западная стена — Высокий дубовый пенал (<code>X = 0..520 мм</code>, <code>Y = 300..1350 мм</code>, <code>Z = 0..2360 мм</code>) — Редакция v2.3</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Зона пенала</th>
+<th>Габариты (Ш × В), мм</th>
+<th>Тип взаимодействия</th>
+<th>Наполнение</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Левая полоса <code>150 мм</code> — Верх + Середина</strong> (<code>Y = 300..450, Z = 842..2342</code>)</td>
+<td><code>150 × 1500</code></td>
+<td><strong>Глухой фасад <code>SWISS KRONO Дуб</code></strong> (без перегородки внутри — образует полезный карман <code>150 мм</code>!)</td>
+<td>Продолжение сплошных полок средней и верхней зоны (дополнительная ширина для мультиварки и тостера)</td>
+</tr>
+<tr>
+<td><strong>Левая полоса <code>150 мм</code> — Низ</strong> (<code>Y = 300..450, Z = 110..838</code>)</td>
+<td><code>150 × 728</code></td>
+<td><strong>Распашной фасад <code>push to open</code> (петли слева)</strong></td>
+<td>Хоз-отсек / вертикальное хранение <em>(учтён ограничитель/демпфер на 6-см ручку прочистной дверцы печи)</em></td>
+</tr>
+<tr>
+<td><strong>Верх пенала</strong> (<code>Y = 454..1331, Z = 1656..2342</code>)</td>
+<td><code>877 × 686</code> (2 дверцы)</td>
+<td>Распашные фасады <code>SWISS KRONO Дуб</code> с ручками</td>
+<td>1 полка; хранение <code>Tefal Optigrill+ XL</code> и редкой посуды</td>
+</tr>
+<tr>
+<td><strong>Средняя зона — Слева (закрытая)</strong> (<code>Y = 454..822, Z = 842..1652</code>)</td>
+<td><code>370</code> фасад (<code>~500</code> внутри с карманом!) × <code>810</code></td>
+<td><strong>Фасад <code>push to open</code> (петли слева, без вертикальной перегородки справа!)</strong></td>
+<td>1 сплошная полка: снизу — мультиварка <code>REDMOND</code>, сверху — тостер <code>Philips</code></td>
+</tr>
+<tr>
+<td><strong>Средняя зона — Справа (открытая)</strong> (<code>Y = 822..1332, Z = 842..1652</code>)</td>
+<td><code>510 × 810</code> (2 уровня)</td>
+<td>Открытые ячейки со скрытой LED-подсветкой</td>
+<td>Снизу — СВЧ <code>Samsung</code> (прямо перед <strong>3 розетками на <code>Z = 1000 мм</code>, <code>350 мм</code> от белой двери</strong>); сверху — аэрогриль <code>Tefal</code></td>
+</tr>
+<tr>
+<td><strong>Нижние ящики пенала</strong> (<code>Y = 454..1331, Z = 110..836</code>)</td>
+<td><code>877 × 726</code> (3 фасада)</td>
+<td><strong>3 широких выдвижных ящика <code>Blum</code></strong> (<code>80 мм</code> зазор до 6-см ручки печи!)</td>
+<td>Полный выкат — крупы, макароны, полотенца, формы</td>
+</tr>
+<tr>
+<td><strong>Цокольный ящик на всю длину</strong> (<code>Y = 318..1332, Z = 14..102</code>)</td>
+<td><strong><code>1014 × 440</code></strong></td>
+<td><strong>Выдвижной дубовый цокольный ящик</strong> (проходит под 6-см ручкой печи!)</td>
+<td>Кочерги, лопатки, совок, щётка, рукавицы и розжиг (в съёмном лотке под золу)</td>
+</tr>
+</tbody></table></div>
+<h3>4.5. Выдвижные ящики в цоколе (высота цоколя <code>100 мм</code>, полезная высота ящика <code>~65–72 мм</code>)</h3>
+<p>Выдвижные цокольные ящики (с захватом снизу за фасад или на шариковых/телескопических направляющих полного выката) установлены <strong>везде, где позволяют технические ограничения (итого 8 цокольных ящиков)</strong>:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Модуль</th>
+<th>Цокольный ящик</th>
+<th>Размеры (Ш × Г), мм</th>
+<th>Назначение / Техническое ограничение</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>N1</strong> Тумба СЗ (<code>815 мм</code>)</td>
+<td><strong>ДА</strong> (1 широкий)</td>
+<td><code>760 × 470</code></td>
+<td>Подносы, полотенца, запасы для завтрак-зоны</td>
+</tr>
+<tr>
+<td><strong>N2</strong> Модуль у веранды (<code>450 мм</code>)</td>
+<td><strong>ДА</strong></td>
+<td><code>410 × 450</code></td>
+<td><strong>Лотки для овощей (картошка, лук, чеснок — как на видео!)</strong>, прохладная зона вдали от духовки</td>
+</tr>
+<tr>
+<td><strong>N3</strong> Сушилка <code>Miele</code> (<code>600 мм</code>)</td>
+<td><strong>НЕТ</strong></td>
+<td>—</td>
+<td>Стоит на полу (<code>Z=0..820</code>), цоколь занят вентиляционной решёткой</td>
+</tr>
+<tr>
+<td><strong>N4</strong> Мойка <code>Franke + Slim 125</code> (<code>800 мм</code>)</td>
+<td><strong>ДА (укороченный)</strong></td>
+<td><code>740 × 350</code></td>
+<td>Укороченная глубина <code>350 мм</code> (оставляет <code>200 мм</code> сзади под трубы канализации и воды); мешки, губки, тряпки</td>
+</tr>
+<tr>
+<td><strong>N5</strong> Посудомойка <code>Siemens</code> (<code>600 мм</code>)</td>
+<td><strong>НЕТ</strong></td>
+<td>—</td>
+<td>Стоит на полу (<code>Z=0..815</code>), фасад при открывании уходит в зону цоколя</td>
+</tr>
+<tr>
+<td><strong>N6</strong> Тумба ящиков (<code>650 мм</code>)</td>
+<td><strong>ДА</strong></td>
+<td><code>610 × 450</code></td>
+<td>Плоские формы, крышки, доски, овощные лотки</td>
+</tr>
+<tr>
+<td><strong>N7</strong> Угол СВ у конвектора (<code>400 мм</code>)</td>
+<td><strong>ДА</strong></td>
+<td><code>360 × 450</code></td>
+<td><strong>Проходит прямо под настенным конвектором!</strong> Конвектор висит на <code>Z = 190 мм</code>, ящик цоколя <code>Z = 14..102 мм</code> (<code>88 мм</code> вертикального зазора!)</td>
+</tr>
+<tr>
+<td><strong>S1</strong> ЮВ-тумба (<code>400 мм</code>)</td>
+<td><strong>ДА</strong></td>
+<td><code>360 × 480</code></td>
+<td>Решётки, пергамент, фольга (свободный ход <code>562 мм</code> до конвектора)</td>
+</tr>
+<tr>
+<td><strong>S2</strong> Духовка <code>Siemens</code> (<code>600 мм</code>)</td>
+<td><strong>ДА</strong></td>
+<td><code>560 × 480</code></td>
+<td>Противни и формы для запекания (под полкой духовки <code>Z=230</code> достаточно места!)</td>
+</tr>
+<tr>
+<td><strong>S3</strong> Карго <code>150 мм</code></td>
+<td><strong>НЕТ</strong></td>
+<td>—</td>
+<td>Слишком узкий просвет между ножками (<code>&lt; 90 мм</code>)</td>
+</tr>
+<tr>
+<td><strong>Холодильник <code>LG</code></strong></td>
+<td><strong>НЕТ</strong></td>
+<td>—</td>
+<td>Стоит на полу</td>
+</tr>
+<tr>
+<td><strong>Западный дубовый пенал</strong> (<code>840 мм</code>)</td>
+<td><strong>ДА</strong> (дубовый)</td>
+<td><code>800 × 440</code></td>
+<td>Широкий ящик под 3 нижними ящиками пенала: запасы, формы, фольга/рулоны</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2>5. Электрика, освещение и коммуникации</h2>
+<ul>
+<li><strong>Потолочное освещение:</strong></li>
+<li>3 встроенных квадратных LED-светильника в один ряд по центру кухни (<code>Y = 1600 мм</code>, <code>X = 1835 / 2835 / 3835 мм</code>, шаг <code>1000 мм</code>).</li>
+<li><strong>Г-образный накладной трек освещения (1-фазная шина 220В, высота <code>~20 мм</code>, чёрный матовый)</strong> вдоль северного и восточного окон на расстоянии <strong><code>470 мм</code> от стен</strong> (<code>Y = 2530 мм</code> по северу и <code>X = 5000 мм</code> по востоку; вывод провода <code>250 мм</code> от откоса окна и <code>470 мм</code> от стены) с <strong>4 поворотными спотами</strong> в зонах окон (вне дуги открывания верхних фасадов). Верхняя глухая фальш-планка <strong><code>45 мм</code></strong> (<code>Z = 2315..2360 мм</code>) на всех верхних шкафах (<code>U1</code>, <code>U2</code>, <code>U3</code>) гарантирует свободный проход открытых дверец под шиной с запасом <code>~25 мм</code>.</li>
+<li><strong>Локальная подсветка:</strong> встроенный свет вытяжки + скрытая тёплая LED-лента <code>3000K</code> в обеих нишах дубового пенала (опционально — под верхними шкафами <code>U1/U2/U3</code>).</li>
+<li><strong>Розеточные группы (над столешницей):</strong></li>
+</ul>
+<ol>
+<li>СЗ-фартук (кофемашина/чайник): <strong>3 розетки</strong> (<code>X = 355..575, Z = 1045</code>).</li>
+<li>Северный фартук справа от двери веранды: <strong>1 выключатель слева (у двери) + 3 розетки справа</strong> (<code>X = 2080..2360, Z = 1045</code>).</li>
+<li>СВ-угол справа от северного окна: <strong>3 розетки</strong> (<code>X = 5080..5300, Z = 965</code>).</li>
+<li>Южный откос восточного окна: <strong>1 коричневая розетка</strong> (встроена в дубовый откос).</li>
+<li>ЮВ-фартук над плитой/слева: <strong>3 розетки</strong> (<code>X = 4800..5020, Z = 1045</code>).</li>
+</ol>
+<ul>
+<li><strong>Силовые и скрытые точки (для техники):</strong></li>
+<li>В тумбе мойки (<code>800 мм</code>): <strong>2–3 влагозащищённые розетки</strong> (диспоузер <code>Franke Slim 125</code>, ПММ <code>Siemens</code>, резерв под фильтр/подсветку) + вывод холодной/горячей воды и канализации <code>Ø50 мм</code> (высота вывода канализации <strong>не выше <code>350 мм</code> от пола</strong> с учётом низкого выхода диспоузера!).</li>
+<li>За <code>Miele TED 645 WP</code>: розетка <code>220В</code> + отвод дренажного шланга в сифон мойки.</li>
+<li>Зона плиты/духовки: силовой кабель под индукцию <code>Siemens</code> (3-фазный / <code>3×6 мм²</code>), отдельная розетка под духовку, вывод питания вытяжки.</li>
+<li>За холодильником <code>LG</code>: розетка <code>220В</code> (доступ через шкаф сверху или сбоку).</li>
+<li>Над южным проёмом: розетка <code>220В</code> (<code>X = 2480, Z = 2192</code>) под саундбар.</li>
+<li>В нишах дубового пенала: блок скрытых розеток (4 шт.) за задней стенкой/боковиной для тостера, мультиварки, аэрогриля и СВЧ.</li>
+<li>Под восточным окном: питание конвектора <code>Electrolux</code> (<code>Y = 1440..2080</code>).</li>
+</ul>
+<hr />
+<h2>6. Проверка эргономики и коллизий (точные зазоры в мм)</h2>
+<ol>
+<li><strong>Конвектор <code>Electrolux</code> (<code>Y = 1440..2080 мм</code>) ↔ ЮВ-тумба <code>400 мм</code> (<code>Y_front = 878 мм</code>):</strong><ul><li>Свободный просвет = <strong><code>562 мм</code></strong>. При глубине ящика <code>500 мм</code> (полный выкат ~<code>480 мм</code>) остаётся <strong><code>82 мм</code> запаса</strong> до конвектора — коллизий нет.</li></ul></li>
+<li><strong>Конвектор <code>Electrolux</code> (<code>Y = 1440..2080 мм</code>) ↔ СВ-угол <code>400 мм</code> (<code>Y_front = 2422 мм</code>):</strong><ul><li>Свободный просвет = <strong><code>342 мм</code></strong>. Выдвижные корзины заменены на <strong>распашной фасад на правых петлях (ручка слева, единая линия с <code>U3</code>) + 2 полки</strong> с ограничителем угла открывания <code>~80°</code> (не касается конвектора).</li></ul></li>
+<li><strong>Подстольная мойка <code>FRANKE Box BXX 210/110-68</code> (<code>725 мм</code>) ↔ Тумба <code>800 мм</code> (<code>764 мм</code> внутри) + силовое усиление под <code>SLIM 125</code>:</strong><ul><li>Наружная ширина <code>725 мм</code> свободно входит во внутренний проём <code>764 мм</code> (<strong><code>19.5 мм</code> запаса с каждой стороны</strong> — подрезка боковин не требуется, хватает места для верхних опорных уголков).</li><li><strong>Обязательное усиление под HPL <code>12 мм</code> + диспоузер <code>SLIM 125</code> (<code>~6–7 кг</code> + вибрация 2800 об/мин):</strong></li><li><strong>2 стальные поперечные балки</strong> (профильная труба <code>30×26×2 мм</code>, матовый чёрный) прямо под дном чаши (<code>Z = 594..620 мм</code>, спереди и сзади диспоузера с зазорами <code>≥ 60 мм</code>), опирающиеся на <strong>4 стальных кронштейна с болтовым креплением</strong> к 18-мм боковинам тумбы <code>N4</code> + <strong>4 резиновых антивибрационных демпфера</strong> между балками и дном мойки — 100% вертикального веса мойки, воды и диспоузера передаётся на каркас тумбы, а клей к HPL работает только на герметизацию шва.</li><li><strong>2 верхних боковых стальных уголка</strong> вдоль левой и правой стенок тумбы под бортиком мойки (<code>Z = 806..826 мм</code>) + <strong>передний стальной уголок жёсткости</strong> за царгой (<code>Y = 2462..2473 мм</code>).</li><li><strong>Задняя стальная усилительная пластина</strong> (<code>386×40×8 мм</code>) снизу под 12-мм HPL в зоне отверстий смесителя <code>GROHE Viamo</code> (<code>455 мм</code>) и дозаторов — полностью исключает люфт и прогиб тонкой плиты при пользовании выдвижной лейкой.</li></ul></li>
+<li><strong>Индукция <code>Siemens</code> (<code>51 мм</code> глубина) ↔ Компакт-плита HPL (<code>12 мм</code>) ↔ Духовка <code>Siemens</code>:</strong><ul><li>Так как HPL тоньше классических <code>38 мм</code> на <code>26 мм</code>, корпус варочной опускается ниже на <code>39 мм</code> под столешницу. Необходимо опустить полку духовки на <code>25–30 мм</code> (свободно компенсируется нижней планкой <code>120 мм</code> → <code>90–95 мм</code>), чтобы сохранить обязательный вентиляционный зазор <code>≥ 20 мм</code> между варочной и духовкой.</li></ul></li>
+<li><strong>Обязательное усиление нависающей столешницы HPL <code>12 мм</code> под восточным окном (пролёт <code>1580 мм</code>, <code>Y = 860..2440 мм</code>):</strong><ul><li>Безопорный пролёт <code>12 мм</code> HPL не должен превышать <code>500–600 мм</code>, иначе плита прогнётся.</li><li><strong>Решение:</strong> под столешницей устанавливается <strong>скрытая стальная рама-траверса из профильной трубы <code>30×20×2 мм</code> / <code>40×20×2 мм</code></strong> (окрашена в матовый чёрный, утоплена на <code>40 мм</code> от переднего края, опирается на боковины <code>Cab_SE400</code> и <code>Cab_NECorn</code>) + <strong>2 скрытых стальных консольных кронштейна</strong> в несущую восточную стену (<code>Y = 1350</code> и <code>Y = 2150</code>, высота <code>Z = 680..830 мм</code> — на <code>77 мм</code> выше конвектора!).</li><li><strong>Конвекционная решётка:</strong> прямо над конвектором <code>Electrolux</code> в компакт-плите HPL фрезеруется <strong>щелевая алюминиевая вентиляционная решётка <code>600×50 мм</code></strong> (чёрная матовая, заподлицо со столешницей), чтобы тёплый воздух свободно поднимался к окну и не перегревал HPL снизу.</li></ul></li>
+</ol>
+<hr />
+<h2>7. Реестр файлов проекта (<code>c:\Users\Haspe\aiProjects\kitchen\</code>)</h2>
+<ul>
+<li><strong>Интерактивный просмотрщик (14 актуальных ракурсов):</strong> <code>viewer3d.html</code></li>
+<li><strong>Фотореалистичные рендеры Blender 5.3 Cycles:</strong> <code>renders\viz_blender_01..14_*.jpg</code> (включая <code>13</code> и <code>14</code> без фасадов с подписями взаимодействия)</li>
+<li><strong>Сцена Blender (упакована с текстурами):</strong> <code>export_3d\kitchen_pasha_lena.blend</code></li>
+<li><strong>Пакет для PRO100:</strong> <code>export_3d\PRO100_Паша_Лена_Макалевичі_v2.obj</code> (+ <code>.mtl</code>) и 7 библиотечных модулей в <code>export_3d\pro100_catalog\</code></li>
+<li><strong>2D-чертёж DXF (план + 4 развёртки стен):</strong> <code>export_3d\kitchen_cadcraft_2d_plan.dxf</code></li>
+<li><strong>Параметрическая B-Rep CAD-модель:</strong> <code>export_3d\kitchen_pasha_lena.sc</code>, <code>.step</code>, <code>.glb</code></li>
+</ul>
+<hr />
+<h2>8. Чек-лист утверждённой редакции v2.2 (применено в 3D, PRO100 и рендерах)</h2>
+<ul>
+<li class="chk done">✓ <strong>Тумба ЮВ <code>400 мм</code> (<code>S1</code>):</strong> спаренные 2 ящика на одном фасаде (<code>Blum Antaro</code> как на референс-фото: низ — с релингом, верх — сплошной борт).</li>
+<li class="chk done">✓ <strong>Шкаф над холодильником (<code>S4</code>):</strong> левая половина — 1 горизонтальная полка; правая половина — <strong>5 съёмных вертикальных разделителей на штифтах</strong> (как на видео) под противни, доски и формы.</li>
+<li class="chk done">✓ <strong>Угол у двери веранды (<code>N2</code>):</strong> <strong>Вариант A</strong> — прямой корпус <code>450 мм</code> с 3 ящиками <code>Blum</code> + радиусная столешница HPL <code>R80</code>.</li>
+<li class="chk done">✓ <strong>Сушильная машина <code>Miele TED 645 WP</code> (<code>N3</code>):</strong> скрыта за распашным фасадом <code>RAL 5003</code> с вентиляционной решёткой в цоколе.</li>
+<li class="chk done">✓ <strong>Тумба СЗ <code>815 мм</code> (<code>N1</code>):</strong> разделена на <code>400 мм</code> слева (дверца + полка) + <code>415 мм</code> справа (3 выдвижных ящика <code>Blum</code>).</li>
+<li class="chk done">✓ <strong>Угол СВ у конвектора <code>400 мм</code> (<code>N7</code>):</strong> распашной фасад влево + 2 полки (вместо выдвижных корзин).</li>
+<li class="chk done">✓ <strong>Тумба мойки <code>800 мм</code> (<code>N4</code>):</strong> алюминиевый поддон (фольга) на дно + 1 вырезная П-образная полка посередине (без выдвижных ящиков).</li>
+<li class="chk done">✓ <strong>Тумба справа от ПММ <code>650 мм</code> (<code>N6</code>):</strong> 3 отдельных внешних фасада (<code>144 + 284 + 284 мм</code>) на 3 ящика <code>Blum</code>.</li>
+<li class="chk done">✓ <strong>Верхний шкаф над мойкой (<code>U2</code>):</strong> сушка убрана, установлены 2 обычные регулируемые полки.</li>
+<li class="chk done">✓ <strong>Выдвижные ящики в цоколе (<code>100 мм</code>):</strong> добавлены <strong>7 цокольных ящиков</strong> во всех технически доступных модулях (<code>СЗ 815</code>, <code>Модуль 450</code> под овощи, <code>Мойка 800</code> укороченный <code>350 мм</code>, <code>Ящики 650</code>, <code>ЮВ 400</code>, <code>Духовка 600</code>, <code>Пенал 840</code>); исключены <code>Miele</code>, <code>ПММ Siemens</code>, <code>СВ-угол у конвектора</code>, <code>Карго 150</code> и <code>Холодильник LG</code>.</li>
+</ul>
+    </article>
+  </div>
+</section>
+
+<script>
+const PHOTOS = [
+  { src: "renders/viz_blender_01_main_kitchen.jpg", label: "1. Основная зона (HPL 12мм, Box BXX 210/110-68, pocket doors Miele, 3 фасада 650)" },
+  { src: "renders/viz_blender_12_sink_disposer.jpg", label: "2. Мойка Franke Box BXX 210/110-68 (685×410) + стальное усиление HPL + Slim 125" },
+  { src: "renders/viz_blender_13_interior_north_east.jpg", label: "3. Без фасадов: Север и Восток (наполнение, усиление мойки, 8 цок. ящиков)" },
+  { src: "renders/viz_blender_14_interior_south_west.jpg", label: "4. Без фасадов: Юг, Bosch DWB97JP50, LG GC-B247SMDC (40/60) и Дубовый пенал" },
+  { src: "renders/viz_blender_02_south_wall.jpg", label: "5. Южная стена (Bosch DWB97JP50, LG GC-B247SMDC 40/60, саундбар, печь и пенал)" },
+  { src: "renders/viz_blender_05_cooking_se.jpg", label: "6. Зона готовки: Bosch DWB97JP50, индукция/духовка Siemens, LG GC-B247SMDC" },
+  { src: "renders/viz_blender_06_sink_miele_nw.jpg", label: "7. Северная линия: Franke Box BXX 210/110-68, pocket doors Miele, модуль 350 и СЗ-зона" },
+  { src: "renders/viz_blender_15_east_window.jpg", label: "8. Восточное окно (прямой вид, усиление HPL 12мм, вентрешётка и конвектор)" },
+  { src: "renders/viz_blender_16_wtower_interior.jpg", label: "9. Без фасадов: Дубовый пенал у печи (push-to-open, 3 розетки, цоколь 1014 мм)" },
+  { src: "renders/viz_blender_11_se_pullout_open.jpg", label: "10. Тумба 400 мм слева от духовки (2-уровневое спаренное карго Blum)" },
+  { src: "renders/viz_blender_03_west_wall.jpg", label: "11. Западная стена и дубовый пенал (Тостер + REDMOND + Аэрогриль + СВЧ)" },
+  { src: "renders/viz_blender_07_stove_tower.jpg", label: "12. Кирпичная печь и дубовый пенал крупно" },
+  { src: "renders/viz_blender_08_nw_entry_veranda.jpg", label: "13. Вход, веранда, модуль 350 мм (3 ящика + HPL R35) и СЗ-зона" },
+  { src: "renders/viz_blender_04_isometric_3d.jpg", label: "14. 3D Аксонометрия (Север и Восток — HPL 12 мм + Box BXX 210/110-68)" },
+  { src: "renders/viz_blender_09_iso_ne.jpg", label: "15. 3D Аксонометрия (Юг и Запад — Bosch DWB97JP50 + LG GC-B247SMDC)" },
+  { src: "renders/viz_blender_10_top_plan.jpg", label: "16. 3D План сверху (центральный слив BXX 210/110-68, планировка)" }
+];
+let currentIdx = 0;
+
+function showPhoto(idx) {
+  currentIdx = (idx + PHOTOS.length) % PHOTOS.length;
+  const item = PHOTOS[currentIdx];
+  const img = document.getElementById('photoImg');
+  const stage = document.getElementById('photoStage');
+  stage.classList.remove('zoomed');
+  img.src = item.src;
+  document.getElementById('photoCaption').textContent = (currentIdx + 1) + ' / ' + PHOTOS.length + ' — ' + item.label;
+  document.querySelectorAll('#photoBar button').forEach((b, i) => b.classList.toggle('active', i === currentIdx));
+}
+
+function stepPhoto(delta) {
+  showPhoto(currentIdx + delta);
+}
+
+function toggleZoom() {
+  document.getElementById('photoStage').classList.toggle('zoomed');
+}
+
+function setTab(name) {
+  ['photos', 'video', 'passport'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('active', t === name);
+    document.getElementById('view-' + t).classList.toggle('active', t === name);
+  });
+  const vid = document.getElementById('walkVideo');
+  if (name !== 'video' && vid && !vid.paused) {
+    vid.pause();
+  }
+}
+
+function seekVideo(sec) {
+  const vid = document.getElementById('walkVideo');
+  if (!vid) return;
+  vid.currentTime = sec;
+  vid.play().catch(() => {});
+}
+
+function setSpeed(rate) {
+  const vid = document.getElementById('walkVideo');
+  if (vid) vid.playbackRate = rate;
+  document.querySelectorAll('.speed-group button').forEach(b => {
+    b.classList.toggle('active', parseFloat(b.dataset.rate) === rate);
+  });
+}
+
+window.addEventListener('keydown', (e) => {
+  const photosActive = document.getElementById('view-photos').classList.contains('active');
+  if (!photosActive) return;
+  if (e.key === 'ArrowRight') stepPhoto(1);
+  else if (e.key === 'ArrowLeft') stepPhoto(-1);
+  else if (e.key === 'Escape') document.getElementById('photoStage').classList.remove('zoomed');
+});
+
+showPhoto(0);
+</script>
+</body>
+</html>
